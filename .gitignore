@@ -1,5 +1,7 @@
 # Segredos e dados locais
 .env
+docs/acesso_teste.md
+docs/entrega/
 data/
 *.sqlite3*
 staticfiles/

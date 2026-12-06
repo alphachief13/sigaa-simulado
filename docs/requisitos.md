@@ -158,4 +158,4 @@ próprio, sem depender do Django.
 
 <https://victorcordeiro.pythonanywhere.com>
 
-Para testar: crie uma conta, clique em **Sincronizar com o SIGAA**, escolha um curso e gere o **Plano de hoje**.
+Para testar: entre no sistema, clique em **Sincronizar com o SIGAA**, escolha um curso e gere o **Plano de hoje**.

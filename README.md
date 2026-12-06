@@ -51,7 +51,7 @@ python manage.py test
 
 ## Documentos
 
-- [Documento de requisitos (PDF)](docs/entrega/documento_de_requisitos.pdf)
+- [Documento de requisitos](docs/requisitos.md)
 - [UC01: Manter compromissos](docs/uc01_compromissos.md)
 - [UC02: Gerar plano do dia](docs/uc02_plano.md)
 - [Implantação no PythonAnywhere](docs/implantacao.md)
