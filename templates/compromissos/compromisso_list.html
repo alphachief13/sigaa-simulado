@@ -1,35 +1,57 @@
 {% extends "base.html" %}
+{% load static %}
 {% block titulo %}Compromissos{% endblock %}
 {% block conteudo %}
-<div class="topo">
-  <h1>Compromissos</h1>
-  <div class="acoes">
-    <form method="post" action="{% url 'compromisso_importar' %}">{% csrf_token %}<button class="secundario">Importar do SIGAA Simulado</button></form>
-    <a class="botao" href="{% url 'compromisso_create' %}">Adicionar</a>
+<section class="cartao destaque">
+  <img class="nimbo" src="{% static 'nimbo/lista.webp' %}" alt="" width="122" height="122">
+  <div>
+    <h1>Oi, {{ user.username }}! <em>Bora estudar?</em></h1>
+    {% if proximo %}
+    <p>Seu próximo prazo é <b>{{ proximo.titulo }}</b> ({{ proximo.disciplina }}), {{ proximo.situacao }}.</p>
+    <a class="botao" href="{% url 'plano' %}">Montar plano de hoje</a>
+    {% else %}
+    <p>Você não tem prazos pela frente. Adicione um compromisso para começar.</p>
+    {% endif %}
   </div>
-</div>
-{% if compromissos %}
-<ul class="lista">
-  {% for item in compromissos %}
-  <li{% if item.concluido %} class="concluido"{% endif %}>
-    <div>
-      <strong>{{ item.titulo }}</strong>
-      <span>{{ item.disciplina }} · {{ item.get_tipo_display }} · importância {{ item.peso }}</span>
-    </div>
-    <div class="prazo{% if item.situacao == 'atrasado' %} atrasado{% endif %}">
-      <strong>{{ item.prazo|date:"d/m/Y" }}</strong>
-      <span>{{ item.situacao }}</span>
-    </div>
+</section>
+
+<dl class="numeros">
+  <div class="laranja"><dt>Próximos 7 dias</dt><dd>{{ total_semana }}</dd></div>
+  <div><dt>Pendentes</dt><dd>{{ total_pendentes }}</dd></div>
+  <div class="verde"><dt>Concluídos</dt><dd>{{ total_concluidos }}</dd></div>
+</dl>
+
+<section class="cartao">
+  <div class="topo">
+    <h2>Compromissos</h2>
     <div class="acoes">
-      <form method="post" action="{% url 'compromisso_concluir' item.pk %}">{% csrf_token %}<button class="link">{% if item.concluido %}Reabrir{% else %}Concluir{% endif %}</button></form>
-      <a href="{% url 'compromisso_update' item.pk %}">Editar</a>
-      <a href="{% url 'compromisso_delete' item.pk %}">Excluir</a>
+      <form method="post" action="{% url 'compromisso_importar' %}">{% csrf_token %}<button class="secundario">Importar do SIGAA Simulado</button></form>
+      <a class="botao" href="{% url 'compromisso_create' %}">Adicionar</a>
     </div>
-  </li>
-  {% endfor %}
-</ul>
-<p><a class="botao" href="{% url 'plano' %}">Montar plano de hoje</a></p>
-{% else %}
-<p class="vazio">Nenhum compromisso ainda. Adicione o primeiro ou importe os exemplos do SIGAA Simulado.</p>
-{% endif %}
+  </div>
+  {% if compromissos %}
+  <ul class="lista">
+    {% for item in compromissos %}
+    <li{% if item.concluido %} class="concluido"{% endif %}>
+      <time class="data" datetime="{{ item.prazo|date:'Y-m-d' }}"><b>{{ item.prazo|date:"d" }}</b>{{ item.prazo|date:"b" }}</time>
+      <div class="texto">
+        <strong>{{ item.titulo }}</strong>
+        <span>{{ item.disciplina }} · {{ item.get_tipo_display }} · importância {{ item.peso }}</span>
+      </div>
+      <span class="selo{% if item.concluido %} ok{% elif item.dias_restantes < 0 %} perigo{% endif %}">{{ item.situacao }}</span>
+      <div class="acoes">
+        <form method="post" action="{% url 'compromisso_concluir' item.pk %}">{% csrf_token %}<button class="link">{% if item.concluido %}Reabrir{% else %}Concluir{% endif %}</button></form>
+        <a href="{% url 'compromisso_update' item.pk %}">Editar</a>
+        <a href="{% url 'compromisso_delete' item.pk %}">Excluir</a>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="vazio">
+    <img class="nimbo" src="{% static 'nimbo/dormindo.webp' %}" alt="" width="101" height="101">
+    <p>Nada por aqui ainda. Adicione o primeiro compromisso ou importe os exemplos do SIGAA Simulado.</p>
+  </div>
+  {% endif %}
+</section>
 {% endblock %}

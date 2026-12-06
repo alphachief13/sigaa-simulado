@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block titulo %}{% if object %}Editar{% else %}Novo{% endif %} compromisso{% endblock %}
 {% block conteudo %}
-<section class="estreito">
+<section class="cartao estreito">
   <h1>{% if object %}Editar{% else %}Novo{% endif %} compromisso</h1>
   <form method="post" class="campos">
     {% csrf_token %}

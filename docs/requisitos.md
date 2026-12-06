@@ -140,7 +140,7 @@ próprio, sem depender do Django.
 - O Django protege contra CSRF, XSS e SQL injection.
 - Em produção, o acesso usa HTTPS e a chave secreta fica fora do repositório.
 
-**Validação.** São 27 testes automatizados. Um deles compara a Mochila 0/1 com a força bruta em
+**Validação.** São 28 testes automatizados. Um deles compara a Mochila 0/1 com a força bruta em
 300 casos aleatórios.
 
 **Telas do sistema**

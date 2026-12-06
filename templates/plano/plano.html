@@ -1,28 +1,43 @@
 {% extends "base.html" %}
+{% load static %}
 {% block titulo %}Plano de hoje{% endblock %}
 {% block conteudo %}
-<h1>Plano de hoje</h1>
-<form method="post" class="campos em-linha">
-  {% csrf_token %}
-  {{ form.as_div }}
-  <button>Gerar plano</button>
-</form>
-{% if plano %}
-<h2>{{ plano.minutos_usados }} de {{ plano.minutos_livres }} minutos</h2>
-<ol class="lista">
-  {% for sessao in plano.sessoes.all %}
-  <li{% if sessao.compromisso.concluido %} class="concluido"{% endif %}>
-    <div>
-      <strong>{{ sessao.compromisso.titulo }}</strong>
-      <span>{{ sessao.compromisso.disciplina }}</span>
-      <span>{{ sessao.motivo }}</span>
-    </div>
-    <div class="prazo"><strong>{{ sessao.minutos }} min</strong></div>
-  </li>
-  {% endfor %}
-</ol>
-<p class="nota">A Mochila 0/1 escolheu as sessões de maior prioridade que cabem no seu tempo. Mudou algum compromisso? Gere o plano de novo.</p>
-{% else %}
-<p class="vazio">Informe seu tempo livre e gere o plano.</p>
-{% endif %}
+<section class="cartao destaque">
+  <img class="nimbo" src="{% static 'nimbo/notebook.webp' %}" alt="" width="122" height="122">
+  <div>
+    <h1>Plano <em>de hoje</em></h1>
+    <form method="post" class="campos em-linha">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <button>Gerar plano</button>
+    </form>
+  </div>
+</section>
+
+<section class="cartao">
+  {% if plano %}
+  <div class="topo">
+    <h2>{{ plano.minutos_usados }} de {{ plano.minutos_livres }} minutos</h2>
+    <progress value="{{ plano.minutos_usados }}" max="{{ plano.minutos_livres }}" aria-label="Tempo usado"></progress>
+  </div>
+  <ol class="lista plano">
+    {% for sessao in plano.sessoes.all %}
+    <li{% if sessao.compromisso.concluido %} class="concluido"{% endif %}>
+      <span class="data"><b>{{ sessao.minutos }}</b>min</span>
+      <div class="texto">
+        <strong>{{ sessao.compromisso.titulo }}</strong>
+        <span>{{ sessao.compromisso.disciplina }}</span>
+        <span>{{ sessao.motivo }}</span>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="nota">A Mochila 0/1 escolheu as sessões de maior prioridade que cabem no seu tempo. Mudou algum compromisso? Gere o plano de novo.</p>
+  {% else %}
+  <div class="vazio">
+    <img class="nimbo" src="{% static 'nimbo/dormindo.webp' %}" alt="" width="101" height="101">
+    <p>Informe seu tempo livre e gere o plano.</p>
+  </div>
+  {% endif %}
+</section>
 {% endblock %}

@@ -26,7 +26,7 @@ th { background: #eaf1f9; }
 code, pre { font-family: "DejaVu Sans Mono", monospace; font-size: 8.5pt; }
 pre { padding: 8px; border: 1px solid #c3ccd8; line-height: 1.25; }
 img { display: block; max-width: 100%; max-height: 105mm; margin: 8px auto; }
-img[src*=tela] { max-height: 82mm; border: 1px solid #c3ccd8; }
+img[src*=tela] { max-height: 86mm; border: 1px solid #c3ccd8; }
 a { color: #17508f; }
 p:has(> strong:only-child) { break-after: avoid; }
 .larga { page: larga; break-before: page; break-after: page; }

@@ -24,6 +24,17 @@ class DoUsuarioMixin:
 class CompromissoListView(DoUsuarioMixin, ListView):
     context_object_name = "compromissos"
 
+    def get_context_data(self, **kwargs):
+        """Acrescenta os números e o próximo prazo mostrados no topo da tela."""
+        contexto = super().get_context_data(**kwargs)
+        pendentes = [item for item in contexto["compromissos"] if not item.concluido]
+        futuros = [item for item in pendentes if item.dias_restantes >= 0]
+        contexto["total_pendentes"] = len(pendentes)
+        contexto["total_semana"] = sum(item.dias_restantes <= 7 for item in futuros)
+        contexto["total_concluidos"] = len(contexto["compromissos"]) - len(pendentes)
+        contexto["proximo"] = futuros[0] if futuros else None
+        return contexto
+
 
 class CompromissoCreateView(DoUsuarioMixin, CreateView):
     form_class = CompromissoForm

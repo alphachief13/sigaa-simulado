@@ -45,6 +45,16 @@ class CompromissosTests(TestCase):
         self.client.post(url)
         self.assertFalse(Compromisso.objects.exists())
 
+    def test_resumo_da_lista(self):
+        self.criar(self.ana, prazo=self.hoje - timedelta(days=1))
+        proximo = self.criar(self.ana, prazo=self.hoje + timedelta(days=7))
+        self.criar(self.ana, prazo=self.hoje + timedelta(days=8))
+        self.criar(self.ana, concluido=True)
+        contexto = self.client.get(reverse("compromisso_list")).context
+        totais = [contexto[f"total_{nome}"] for nome in ("pendentes", "semana", "concluidos")]
+        self.assertEqual(totais, [3, 1, 1])
+        self.assertEqual(contexto["proximo"], proximo)
+
     def test_recusa_prazo_passado_e_peso_invalido(self):
         ontem = (self.hoje - timedelta(days=1)).isoformat()
         for erro in ({"prazo": ontem}, {"peso": 11}, {"peso": 0}, {"titulo": ""}):

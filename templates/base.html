@@ -3,17 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020d1a">
   <title>{% block titulo %}{% endblock %} | SIGAA Simulado</title>
-  <link rel="stylesheet" href="{% static 'estilo.css' %}">
+  <link rel="icon" href="{% static 'nimbo/favicon.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Poppins:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="{% static 'estilo.css' %}?v=2">
 </head>
 <body>
   <header>
-    <a class="marca" href="{% url 'compromisso_list' %}">SIGAA Simulado</a>
+    <a class="marca" href="{% url 'compromisso_list' %}">
+      <img src="{% static 'nimbo/logo.webp' %}" alt="" width="38" height="38">
+      <span>Nimbo<i>:</i> <small>SIGAA Simulado</small></span>
+    </a>
     {% if user.is_authenticated %}
     <nav>
       <a href="{% url 'compromisso_list' %}"{% if 'compromissos' in request.path %} aria-current="page"{% endif %}>Compromissos</a>
       <a href="{% url 'plano' %}"{% if 'plano' in request.path %} aria-current="page"{% endif %}>Plano de hoje</a>
-      <form method="post" action="{% url 'sair' %}">{% csrf_token %}<button class="link">Sair</button></form>
+      <form method="post" action="{% url 'sair' %}">{% csrf_token %}<button class="sair">Sair</button></form>
     </nav>
     {% endif %}
   </header>

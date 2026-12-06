@@ -1,9 +1,11 @@
 {% extends "base.html" %}
+{% load static %}
 {% block titulo %}Excluir compromisso{% endblock %}
 {% block conteudo %}
-<section class="estreito">
+<section class="cartao estreito">
+  <img class="nimbo centro" src="{% static 'nimbo/duvida.webp' %}" alt="" width="122" height="122">
   <h1>Excluir compromisso?</h1>
-  <p><strong>{{ compromisso.titulo }}</strong>, de {{ compromisso.disciplina }}, será apagado.</p>
+  <p><b>{{ compromisso.titulo }}</b>, de {{ compromisso.disciplina }}, será apagado.</p>
   <form method="post" class="acoes">
     {% csrf_token %}
     <button class="perigo">Excluir</button><a href="{% url 'compromisso_list' %}">Cancelar</a>

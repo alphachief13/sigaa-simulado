@@ -1,8 +1,10 @@
 {% extends "base.html" %}
+{% load static %}
 {% block titulo %}Entrar{% endblock %}
 {% block conteudo %}
-<section class="estreito">
-  <h1>Entrar</h1>
+<section class="cartao estreito">
+  <img class="nimbo centro" src="{% static 'nimbo/acenando.webp' %}" alt="" width="122" height="122">
+  <h1>Oi! <em>Bora estudar?</em></h1>
   <p>Organize seus prazos e saiba o que estudar hoje.</p>
   <form method="post" class="campos">
     {% csrf_token %}

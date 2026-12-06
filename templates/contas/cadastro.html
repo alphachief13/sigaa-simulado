@@ -1,7 +1,9 @@
 {% extends "base.html" %}
+{% load static %}
 {% block titulo %}Criar conta{% endblock %}
 {% block conteudo %}
-<section class="estreito">
+<section class="cartao estreito">
+  <img class="nimbo centro" src="{% static 'nimbo/lista.webp' %}" alt="" width="122" height="122">
   <h1>Criar conta</h1>
   <form method="post" class="campos">
     {% csrf_token %}
