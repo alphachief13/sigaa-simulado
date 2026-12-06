@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Arial, sans-serif" font-size="14">
+  <title>Diagrama de casos de uso</title>
+  <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 10 5 0 10" fill="none" stroke="#333" stroke-width="1.5"/></marker></defs>
+  <rect x="150" y="10" width="600" height="310" fill="#fff" stroke="#333"/>
+  <text x="450" y="34" text-anchor="middle" font-weight="bold">SIGAA Simulado</text>
+  <g fill="none" stroke="#333" stroke-width="1.5">
+    <circle cx="60" cy="125" r="13"/><path d="M60 138v38M36 150h48M60 176l-20 30M60 176l20 30"/>
+    <path d="M90 150 187 108M90 170 187 228"/>
+  </g>
+  <text x="60" y="228" text-anchor="middle">Estudante</text>
+  <g fill="#eaf1f9" stroke="#17508f" stroke-width="1.5">
+    <ellipse cx="290" cy="100" rx="108" ry="36"/><ellipse cx="290" cy="240" rx="108" ry="36"/>
+    <ellipse cx="620" cy="100" rx="108" ry="36"/><ellipse cx="620" cy="240" rx="108" ry="36"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="290" y="96">UC01 Manter</text><text x="290" y="114">compromissos</text>
+    <text x="290" y="236">UC02 Gerar plano</text><text x="290" y="254">do dia</text>
+    <text x="620" y="96">Importar do</text><text x="620" y="114">SIGAA Simulado</text>
+    <text x="620" y="236">Selecionar sessões</text><text x="620" y="254">(Mochila 0/1)</text>
+  </g>
+  <g stroke="#333" stroke-dasharray="6 4" fill="none" marker-end="url(#s)">
+    <path d="M512 100H400"/><path d="M398 240H510"/><path d="M290 204V138"/>
+  </g>
+  <g text-anchor="middle" font-size="12" font-style="italic">
+    <text x="456" y="91">«extend»</text><text x="454" y="231">«include»</text><text x="338" y="175">«depende de»</text>
+  </g>
+</svg>

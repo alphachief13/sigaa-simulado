@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}{% if object %}Editar{% else %}Novo{% endif %} compromisso{% endblock %}
+{% block conteudo %}
+<section class="estreito">
+  <h1>{% if object %}Editar{% else %}Novo{% endif %} compromisso</h1>
+  <form method="post" class="campos">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <div class="acoes"><button>Salvar</button><a href="{% url 'compromisso_list' %}">Cancelar</a></div>
+  </form>
+</section>
+{% endblock %}

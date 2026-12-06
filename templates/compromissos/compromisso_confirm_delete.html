@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Excluir compromisso{% endblock %}
+{% block conteudo %}
+<section class="estreito">
+  <h1>Excluir compromisso?</h1>
+  <p><strong>{{ compromisso.titulo }}</strong>, de {{ compromisso.disciplina }}, será apagado.</p>
+  <form method="post" class="acoes">
+    {% csrf_token %}
+    <button class="perigo">Excluir</button><a href="{% url 'compromisso_list' %}">Cancelar</a>
+  </form>
+</section>
+{% endblock %}

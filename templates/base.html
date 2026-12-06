@@ -1,0 +1,25 @@
+{% load static %}<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}{% endblock %} | SIGAA Simulado</title>
+  <link rel="stylesheet" href="{% static 'estilo.css' %}">
+</head>
+<body>
+  <header>
+    <a class="marca" href="{% url 'compromisso_list' %}">SIGAA Simulado</a>
+    {% if user.is_authenticated %}
+    <nav>
+      <a href="{% url 'compromisso_list' %}"{% if 'compromissos' in request.path %} aria-current="page"{% endif %}>Compromissos</a>
+      <a href="{% url 'plano' %}"{% if 'plano' in request.path %} aria-current="page"{% endif %}>Plano de hoje</a>
+      <form method="post" action="{% url 'sair' %}">{% csrf_token %}<button class="link">Sair</button></form>
+    </nav>
+    {% endif %}
+  </header>
+  <main>
+    {% for message in messages %}<p class="aviso {{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
+    {% block conteudo %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar{% endblock %}
+{% block conteudo %}
+<section class="estreito">
+  <h1>Entrar</h1>
+  <p>Organize seus prazos e saiba o que estudar hoje.</p>
+  <form method="post" class="campos">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button>Entrar</button>
+  </form>
+  <p>Ainda não tem conta? <a href="{% url 'cadastro' %}">Criar conta</a></p>
+</section>
+{% endblock %}

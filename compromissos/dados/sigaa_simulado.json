@@ -1,0 +1,7 @@
+[
+  {"codigo": "SIM-01", "disciplina": "Programação Avançada", "titulo": "Entrega do projeto", "tipo": "tarefa", "dias": 2, "peso": 9},
+  {"codigo": "SIM-02", "disciplina": "Cálculo III", "titulo": "Prova de integrais múltiplas", "tipo": "prova", "dias": 4, "peso": 10},
+  {"codigo": "SIM-03", "disciplina": "Física II", "titulo": "Lista sobre a Lei de Gauss", "tipo": "tarefa", "dias": 6, "peso": 4},
+  {"codigo": "SIM-04", "disciplina": "Álgebra Linear", "titulo": "Prova de transformações lineares", "tipo": "prova", "dias": 9, "peso": 8},
+  {"codigo": "SIM-05", "disciplina": "Probabilidade", "titulo": "Relatório de análise de dados", "tipo": "tarefa", "dias": 14, "peso": 5}
+]

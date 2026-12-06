@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Compromissos{% endblock %}
+{% block conteudo %}
+<div class="topo">
+  <h1>Compromissos</h1>
+  <div class="acoes">
+    <form method="post" action="{% url 'compromisso_importar' %}">{% csrf_token %}<button class="secundario">Importar do SIGAA Simulado</button></form>
+    <a class="botao" href="{% url 'compromisso_create' %}">Adicionar</a>
+  </div>
+</div>
+{% if compromissos %}
+<ul class="lista">
+  {% for item in compromissos %}
+  <li{% if item.concluido %} class="concluido"{% endif %}>
+    <div>
+      <strong>{{ item.titulo }}</strong>
+      <span>{{ item.disciplina }} · {{ item.get_tipo_display }} · importância {{ item.peso }}</span>
+    </div>
+    <div class="prazo{% if item.situacao == 'atrasado' %} atrasado{% endif %}">
+      <strong>{{ item.prazo|date:"d/m/Y" }}</strong>
+      <span>{{ item.situacao }}</span>
+    </div>
+    <div class="acoes">
+      <form method="post" action="{% url 'compromisso_concluir' item.pk %}">{% csrf_token %}<button class="link">{% if item.concluido %}Reabrir{% else %}Concluir{% endif %}</button></form>
+      <a href="{% url 'compromisso_update' item.pk %}">Editar</a>
+      <a href="{% url 'compromisso_delete' item.pk %}">Excluir</a>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+<p><a class="botao" href="{% url 'plano' %}">Montar plano de hoje</a></p>
+{% else %}
+<p class="vazio">Nenhum compromisso ainda. Adicione o primeiro ou importe os exemplos do SIGAA Simulado.</p>
+{% endif %}
+{% endblock %}
