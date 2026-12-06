@@ -15,7 +15,7 @@
   <g text-anchor="middle">
     <text x="290" y="96">UC01 Manter</text><text x="290" y="114">compromissos</text>
     <text x="290" y="236">UC02 Gerar plano</text><text x="290" y="254">do dia</text>
-    <text x="620" y="96">Importar do</text><text x="620" y="114">SIGAA Simulado</text>
+    <text x="620" y="96">Sincronizar com o</text><text x="620" y="114">SIGAA Simulado</text>
     <text x="620" y="236">Selecionar sessões</text><text x="620" y="254">(Mochila 0/1)</text>
   </g>
   <g stroke="#333" stroke-dasharray="6 4" fill="none" marker-end="url(#s)">

@@ -1,7 +1,30 @@
-[
-  {"codigo": "SIM-01", "disciplina": "Programação Avançada", "titulo": "Entrega do projeto", "tipo": "tarefa", "dias": 2, "peso": 9},
-  {"codigo": "SIM-02", "disciplina": "Cálculo III", "titulo": "Prova de integrais múltiplas", "tipo": "prova", "dias": 4, "peso": 10},
-  {"codigo": "SIM-03", "disciplina": "Física II", "titulo": "Lista sobre a Lei de Gauss", "tipo": "tarefa", "dias": 6, "peso": 4},
-  {"codigo": "SIM-04", "disciplina": "Álgebra Linear", "titulo": "Prova de transformações lineares", "tipo": "prova", "dias": 9, "peso": 8},
-  {"codigo": "SIM-05", "disciplina": "Probabilidade", "titulo": "Relatório de análise de dados", "tipo": "tarefa", "dias": 14, "peso": 5}
-]
+{
+  "ciencias-e-tecnologia": {
+    "nome": "Ciências e Tecnologia",
+    "compromissos": [
+      {"codigo": "SIM-01", "disciplina": "Programação Avançada", "titulo": "Entrega do projeto", "tipo": "tarefa", "dias": 2, "peso": 9},
+      {"codigo": "SIM-02", "disciplina": "Cálculo III", "titulo": "Prova de integrais múltiplas", "tipo": "prova", "dias": 4, "peso": 10},
+      {"codigo": "SIM-03", "disciplina": "Física II", "titulo": "Lista sobre a Lei de Gauss", "tipo": "tarefa", "dias": 6, "peso": 4},
+      {"codigo": "SIM-04", "disciplina": "Álgebra Linear", "titulo": "Prova de transformações lineares", "tipo": "prova", "dias": 9, "peso": 8},
+      {"codigo": "SIM-05", "disciplina": "Probabilidade", "titulo": "Relatório de análise de dados", "tipo": "tarefa", "dias": 14, "peso": 5}
+    ]
+  },
+  "engenharia-de-computacao": {
+    "nome": "Engenharia de Computação",
+    "compromissos": [
+      {"codigo": "ECO-01", "disciplina": "Circuitos Digitais", "titulo": "Projeto de contador binário", "tipo": "tarefa", "dias": 1, "peso": 6},
+      {"codigo": "ECO-02", "disciplina": "Sistemas Operacionais", "titulo": "Prova de processos e threads", "tipo": "prova", "dias": 3, "peso": 9},
+      {"codigo": "ECO-03", "disciplina": "Sinais e Sistemas", "titulo": "Lista de transformada de Fourier", "tipo": "tarefa", "dias": 7, "peso": 5},
+      {"codigo": "ECO-04", "disciplina": "Arquitetura de Computadores", "titulo": "Prova de pipeline e cache", "tipo": "prova", "dias": 12, "peso": 8}
+    ]
+  },
+  "tecnologia-da-informacao": {
+    "nome": "Tecnologia da Informação",
+    "compromissos": [
+      {"codigo": "TI-01", "disciplina": "Banco de Dados", "titulo": "Modelo entidade-relacionamento", "tipo": "tarefa", "dias": 2, "peso": 7},
+      {"codigo": "TI-02", "disciplina": "Estruturas de Dados", "titulo": "Prova de árvores e heaps", "tipo": "prova", "dias": 5, "peso": 10},
+      {"codigo": "TI-03", "disciplina": "Redes de Computadores", "titulo": "Laboratório de sub-redes", "tipo": "tarefa", "dias": 8, "peso": 4},
+      {"codigo": "TI-04", "disciplina": "Engenharia de Software", "titulo": "Apresentação do MVP", "tipo": "tarefa", "dias": 10, "peso": 8}
+    ]
+  }
+}

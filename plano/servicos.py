@@ -72,7 +72,7 @@ def gerar_plano(usuario, minutos: int) -> Plano:
     pendentes = Compromisso.objects.filter(usuario=usuario, concluido=False, prazo__gte=hoje)
     compromissos = list(pendentes[:MAX_COMPROMISSOS])
     if not compromissos:
-        raise SemCompromissosError("Cadastre ou importe um compromisso antes de gerar o plano.")
+        raise SemCompromissosError("Adicione ou sincronize um compromisso antes de gerar o plano.")
 
     escolhidas = mochila_01(criar_candidatas(compromissos), minutos // BLOCO)
 

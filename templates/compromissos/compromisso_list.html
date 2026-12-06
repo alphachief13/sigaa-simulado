@@ -10,7 +10,7 @@
     <p>Seu próximo prazo é <b>{{ proximo.titulo }}</b> ({{ proximo.disciplina }}), {{ proximo.situacao }}.</p>
     <a class="botao" href="{% url 'plano' %}">Montar plano de hoje</a>
     {% else %}
-    <p>Você não tem prazos pela frente. Adicione um compromisso para começar.</p>
+    <p>Você não tem prazos pela frente. Adicione um compromisso ou sincronize com o SIGAA.</p>
     {% endif %}
   </div>
 </section>
@@ -25,7 +25,7 @@
   <div class="topo">
     <h2>Compromissos</h2>
     <div class="acoes">
-      <form method="post" action="{% url 'compromisso_importar' %}">{% csrf_token %}<button class="secundario">Importar do SIGAA Simulado</button></form>
+      <a class="botao secundario" href="{% url 'compromisso_sincronizar' %}">Sincronizar com o SIGAA</a>
       <a class="botao" href="{% url 'compromisso_create' %}">Adicionar</a>
     </div>
   </div>
@@ -50,7 +50,7 @@
   {% else %}
   <div class="vazio">
     <img class="nimbo" src="{% static 'nimbo/dormindo.webp' %}" alt="" width="101" height="101">
-    <p>Nada por aqui ainda. Adicione o primeiro compromisso ou importe os exemplos do SIGAA Simulado.</p>
+    <p>Nada por aqui ainda. Adicione o primeiro compromisso ou sincronize com o SIGAA.</p>
   </div>
   {% endif %}
 </section>

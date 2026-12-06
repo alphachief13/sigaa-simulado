@@ -9,7 +9,7 @@ II Unidade, para escolher as sessões mais importantes que cabem no tempo livre.
 
 **Objetivo atendido.** Para o estudante, o sistema reduz prazos esquecidos e melhora o uso do
 tempo. Para uma instituição de ensino, apoia a organização dos alunos sem expor dados
-acadêmicos: os dados importados são fictícios e não há conexão com o SIGAA real.
+acadêmicos: os dados sincronizados são fictícios e não há conexão com o SIGAA real.
 
 **Escopo da III Unidade.** A especificação da II Unidade foi reduzida a dois casos de uso, um
 independente e um dependente. Os demais ficaram fora desta versão.
@@ -26,7 +26,7 @@ independente e um dependente. Os demais ficaram fora desta versão.
 | Faz | Não faz |
 | --- | --- |
 | Cadastra, edita, conclui e exclui compromissos | Não lança notas nem faltas |
-| Importa compromissos fictícios do SIGAA Simulado | Não usa dados reais de alunos |
+| Simula a sincronização com o SIGAA, com três cursos fictícios | Não usa dados reais de alunos |
 | Gera um plano que respeita o tempo livre | Não planeja vários dias de uma vez |
 
 ### 2.2 Estórias do usuário
@@ -35,7 +35,7 @@ independente e um dependente. Os demais ficaram fora desta versão.
 | --- | --- | --- |
 | EU1 | Como estudante, quero cadastrar e editar provas e tarefas para reunir meus prazos. | A lista aparece em ordem de prazo; prazo novo no passado é recusado. |
 | EU2 | Como estudante, quero concluir um compromisso para que ele saia dos próximos planos. | O item fica riscado e não entra em um novo plano. |
-| EU3 | Como estudante, quero importar compromissos do SIGAA Simulado para não digitar tudo. | Importar duas vezes não cria itens repetidos. |
+| EU3 | Como estudante, quero escolher um curso e sincronizar com o SIGAA Simulado para não digitar tudo. | Sincronizar duas vezes não cria itens repetidos. |
 | EU4 | Como estudante, quero informar meu tempo livre e receber um plano para saber o que estudar. | A soma das sessões não passa do tempo informado. |
 | EU5 | Como estudante, quero rever o plano de hoje e o motivo de cada sessão para segui-lo com confiança. | O plano continua salvo ao sair e entrar de novo. |
 
@@ -47,7 +47,7 @@ independente e um dependente. Os demais ficaram fora desta versão.
 +------------------------------------------------------------+
 | SIGAA Simulado            Compromissos  Plano de hoje Sair |
 +------------------------------------------------------------+
-| Compromissos      [Importar do SIGAA Simulado] [Adicionar] |
+| Compromissos         [Sincronizar com o SIGAA] [Adicionar] |
 |------------------------------------------------------------|
 | Entrega do projeto        08/12    Concluir Editar Excluir |
 | Programação Avançada      em 2 dias                        |
@@ -96,7 +96,7 @@ independente e um dependente. Os demais ficaram fora desta versão.
 | | | | CompromissoUpdateView | compromisso_form.html | /compromissos/editar/&lt;int:pk&gt;/ | |
 | | | | CompromissoDeleteView | compromisso_confirm_delete.html | /compromissos/excluir/&lt;int:pk&gt;/ | |
 | RF02 Concluir compromisso | compromissos | Compromisso | ConcluirView | Botão "Concluir" | /compromissos/concluir/&lt;int:pk&gt;/ | uc01_compromissos.md |
-| RF03 Importar do SIGAA Simulado | compromissos | Compromisso | ImportarView | Botão "Importar" | /compromissos/importar/ | uc01_compromissos.md |
+| RF03 Sincronizar com o SIGAA Simulado | compromissos | Compromisso | SincronizarView | sincronizar.html | /compromissos/sincronizar/ | uc01_compromissos.md |
 | RF04 Gerar plano do dia | plano | Plano, Sessao | PlanoView (POST) | plano.html | /plano/ | uc02_plano.md |
 | RF05 Consultar plano salvo | plano | Plano, Sessao | PlanoView (GET) | plano.html | /plano/ | uc02_plano.md |
 
@@ -108,7 +108,7 @@ próprio, sem depender do Django.
 
 | Requisito do projeto | Onde está |
 | --- | --- |
-| Estrutura de dados | matriz em `plano/mochila.py`, heap em `plano/servicos.py`, conjunto em `compromissos/importador.py` |
+| Estrutura de dados | matriz em `plano/mochila.py`, heap em `plano/servicos.py`, dicionário e conjunto em `compromissos/importador.py` |
 | Classes | models, forms, views e exceções; herança em `DoUsuarioMixin` e `ErroDePlano` |
 | Persistência | SQLite pelo ORM do Django, com transações e restrições de unicidade |
 | Modularização | apps `compromissos`, `plano` e `contas` |
@@ -121,15 +121,16 @@ próprio, sem depender do Django.
 | --- | --- | --- |
 | Matriz | Acesso por índice em O(1) | Guarda os subproblemas da mochila e permite recuperar as sessões escolhidas |
 | Heap | Inserção e remoção em O(log n) | Entrega primeiro as sessões de maior valor |
-| Conjunto | Busca em O(1), em média | Impede importações repetidas |
+| Dicionário | Busca pela chave em O(1), em média | Liga o curso escolhido aos seus compromissos |
+| Conjunto | Busca em O(1), em média | Impede compromissos repetidos |
 
 **Exceções**
 
 | Exceção | Como é ativada | Como é tratada |
 | --- | --- | --- |
 | `TempoInsuficienteError` | Menos de 15 minutos livres | A view mostra a mensagem; o plano anterior continua salvo |
-| `SemCompromissosError` | Nenhum compromisso pendente no prazo | A view pede para cadastrar ou importar |
-| `ImportacaoError` | Arquivo de dados ausente ou inválido | A view mostra a mensagem; nada é gravado |
+| `SemCompromissosError` | Nenhum compromisso pendente no prazo | A view pede para adicionar ou sincronizar |
+| `ImportacaoError` | Arquivo ausente ou inválido, ou curso inexistente | A view mostra a mensagem; nada é gravado |
 | `ValidationError` | Dado inválido no formulário ou excesso de tentativas de login | O formulário mostra a mensagem |
 
 **Segurança**
@@ -140,7 +141,7 @@ próprio, sem depender do Django.
 - O Django protege contra CSRF, XSS e SQL injection.
 - Em produção, o acesso usa HTTPS e a chave secreta fica fora do repositório.
 
-**Validação.** São 28 testes automatizados. Um deles compara a Mochila 0/1 com a força bruta em
+**Validação.** São 31 testes automatizados. Um deles compara a Mochila 0/1 com a força bruta em
 300 casos aleatórios.
 
 **Telas do sistema**
@@ -157,4 +158,4 @@ próprio, sem depender do Django.
 
 <https://victorcordeiro.pythonanywhere.com>
 
-Para testar: crie uma conta, clique em **Importar do SIGAA Simulado** e gere o **Plano de hoje**.
+Para testar: crie uma conta, clique em **Sincronizar com o SIGAA**, escolha um curso e gere o **Plano de hoje**.

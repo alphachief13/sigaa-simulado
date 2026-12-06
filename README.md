@@ -6,7 +6,7 @@ Aluno: Victor Manuel Valentim Cordeiro.
 
 **Acesse:** <https://victorcordeiro.pythonanywhere.com>
 
-Os dados importados são fictícios: o sistema não acessa o SIGAA real.
+A sincronização é uma simulação, com dados fictícios: o sistema não acessa o SIGAA real.
 
 ![Lista de compromissos](docs/img/tela_compromissos.png)
 
@@ -29,14 +29,14 @@ Abra <http://127.0.0.1:8000>.
 ## Como usar
 
 1. Crie uma conta.
-2. Clique em **Importar do SIGAA Simulado** ou em **Adicionar**.
+2. Clique em **Sincronizar com o SIGAA** e escolha um curso, ou clique em **Adicionar**.
 3. Abra **Plano de hoje**, informe seus minutos livres e clique em **Gerar plano**.
 
 ## Organização
 
 | Pasta | Responsabilidade |
 | --- | --- |
-| `compromissos/` | UC01, independente: manter, concluir e importar compromissos |
+| `compromissos/` | UC01, independente: manter, concluir e sincronizar compromissos |
 | `plano/` | UC02, depende do UC01: gerar e consultar o plano do dia |
 | `contas/` | cadastro e login com limite de tentativas |
 | `config/` | configurações e rotas principais |

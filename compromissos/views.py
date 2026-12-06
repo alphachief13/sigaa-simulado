@@ -1,13 +1,13 @@
 """Controle do UC01 (Manter compromissos)."""
 
 from django.contrib import messages
-from django.shortcuts import get_object_or_404, redirect
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from .forms import CompromissoForm
-from .importador import ImportacaoError, importar_compromissos
+from .importador import ImportacaoError, carregar_cursos, importar_compromissos
 from .models import Compromisso
 
 
@@ -64,17 +64,23 @@ class ConcluirView(View):
         return redirect("compromisso_list")
 
 
-class ImportarView(View):
-    """Traz os compromissos do SIGAA Simulado."""
+class SincronizarView(View):
+    """GET mostra os cursos do SIGAA Simulado; POST importa os compromissos do escolhido."""
 
-    http_method_names = ["post"]
+    def get(self, request):
+        try:
+            cursos = carregar_cursos()
+        except ImportacaoError as erro:
+            messages.error(request, str(erro))
+            return redirect("compromisso_list")
+        return render(request, "compromissos/sincronizar.html", {"cursos": cursos})
 
     def post(self, request):
         try:
-            total = importar_compromissos(request.user)
+            total = importar_compromissos(request.user, request.POST.get("curso", ""))
         except ImportacaoError as erro:
             messages.error(request, str(erro))
         else:
-            texto = f"{total} compromissos importados." if total else "Tudo já estava importado."
+            texto = f"{total} compromissos sincronizados." if total else "Tudo já estava em dia."
             messages.success(request, texto)
         return redirect("compromisso_list")

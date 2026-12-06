@@ -62,14 +62,14 @@ class PlanoTests(TestCase):
         self.client.force_login(self.ana)
 
     def test_plano_respeita_o_tempo_livre(self):
-        importar_compromissos(self.ana)
+        importar_compromissos(self.ana, "ciencias-e-tecnologia")
         for minutos in (15, 34, 90, 480):
             with self.subTest(minutos):
                 plano = gerar_plano(self.ana, minutos)
                 self.assertTrue(0 < plano.minutos_usados <= minutos)
 
     def test_gerar_de_novo_substitui_o_plano_do_dia(self):
-        importar_compromissos(self.ana)
+        importar_compromissos(self.ana, "ciencias-e-tecnologia")
         gerar_plano(self.ana, 480)
         gerar_plano(self.ana, 15)
         self.assertEqual((Plano.objects.count(), Sessao.objects.count()), (1, 1))
@@ -85,14 +85,14 @@ class PlanoTests(TestCase):
             gerar_plano(self.ana, 60)
 
     def test_tempo_insuficiente_mantem_o_plano_anterior(self):
-        importar_compromissos(self.ana)
+        importar_compromissos(self.ana, "ciencias-e-tecnologia")
         gerar_plano(self.ana, 90)
         with self.assertRaises(TempoInsuficienteError):
             gerar_plano(self.ana, 5)
         self.assertEqual(Plano.objects.get().minutos_livres, 90)
 
     def test_falha_do_banco_desfaz_a_gravacao(self):
-        importar_compromissos(self.ana)
+        importar_compromissos(self.ana, "ciencias-e-tecnologia")
         usados = gerar_plano(self.ana, 90).minutos_usados
         with patch("plano.servicos.Sessao.objects.bulk_create", side_effect=RuntimeError):
             with self.assertRaises(RuntimeError):
@@ -103,8 +103,8 @@ class PlanoTests(TestCase):
     def test_tela_gera_mostra_e_explica_os_erros(self):
         url = reverse("plano")
         resposta = self.client.post(url, {"minutos": 90}, follow=True)
-        self.assertContains(resposta, "Cadastre ou importe")
-        importar_compromissos(self.ana)
+        self.assertContains(resposta, "Adicione ou sincronize")
+        importar_compromissos(self.ana, "ciencias-e-tecnologia")
         resposta = self.client.post(url, {"minutos": 5}, follow=True)
         self.assertContains(resposta, "pelo menos 15 minutos")
         self.client.post(url, {"minutos": 90})
@@ -115,6 +115,6 @@ class PlanoTests(TestCase):
 
     def test_plano_de_outra_pessoa_nao_aparece(self):
         bia = User.objects.create_user("bia")
-        importar_compromissos(bia)
+        importar_compromissos(bia, "ciencias-e-tecnologia")
         gerar_plano(bia, 90)
         self.assertIsNone(self.client.get(reverse("plano")).context["plano"])

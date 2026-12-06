@@ -25,5 +25,5 @@ e dentro do prazo.
 | Situação | Resposta |
 | --- | --- |
 | Menos de 15 minutos | `TempoInsuficienteError`: mensagem na tela, o plano anterior continua |
-| Nenhum compromisso válido | `SemCompromissosError`: mensagem pede para cadastrar ou importar |
+| Nenhum compromisso válido | `SemCompromissosError`: mensagem pede para adicionar ou sincronizar |
 | Falha ao gravar | `transaction.atomic` desfaz a operação |

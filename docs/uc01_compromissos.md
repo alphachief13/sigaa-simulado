@@ -10,7 +10,8 @@
 
 ## Outras ações
 
-- **Importar:** copia os 5 compromissos fictícios do SIGAA Simulado, sem duplicar.
+- **Sincronizar com o SIGAA (simulação):** mostra três cursos fictícios e copia os compromissos do
+  escolhido, sem duplicar.
 - **Editar:** altera os dados de um item.
 - **Concluir ou reabrir:** muda a situação sem apagar o registro.
 - **Excluir:** pede confirmação e apaga o item.
@@ -20,5 +21,5 @@
 | Situação | Resposta |
 | --- | --- |
 | Prazo novo no passado, campo vazio ou importância fora de 1 a 10 | `ValidationError`: mensagem no campo, nada é gravado |
-| Arquivo do SIGAA Simulado ausente ou inválido | `ImportacaoError`: mensagem na tela, nada é gravado |
+| Arquivo do SIGAA Simulado ausente ou inválido, ou curso inexistente | `ImportacaoError`: mensagem na tela, nada é gravado |
 | Item de outro usuário | página 404 |

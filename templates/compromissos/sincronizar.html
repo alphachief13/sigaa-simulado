@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Sincronizar com o SIGAA{% endblock %}
+{% block conteudo %}
+<section class="cartao destaque">
+  <img class="nimbo" src="{% static 'nimbo/notebook.webp' %}" alt="" width="122" height="122">
+  <div>
+    <h1>Sincronizar <em>com o SIGAA</em></h1>
+    <p>Escolha um curso para trazer as provas e tarefas. É uma simulação: todos os dados são fictícios.</p>
+    <a href="{% url 'compromisso_list' %}">Voltar</a>
+  </div>
+</section>
+
+<form method="post" class="cursos">
+  {% csrf_token %}
+  {% for chave, curso in cursos.items %}
+  <section class="cartao">
+    <h2>{{ curso.nome }}</h2>
+    <ul>
+      {% for item in curso.compromissos %}<li>{{ item.titulo }}<span>{{ item.disciplina }}</span></li>{% endfor %}
+    </ul>
+    <button name="curso" value="{{ chave }}" aria-label="Sincronizar {{ curso.nome }}">Sincronizar</button>
+  </section>
+  {% endfor %}
+</form>
+{% endblock %}

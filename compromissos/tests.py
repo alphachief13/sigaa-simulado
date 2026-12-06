@@ -8,7 +8,7 @@ from django.test import Client, TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from .importador import ImportacaoError, importar_compromissos
+from .importador import ImportacaoError, carregar_cursos, importar_compromissos
 from .models import Compromisso
 
 
@@ -88,26 +88,45 @@ class CompromissosTests(TestCase):
         alheio.refresh_from_db()
         self.assertEqual((alheio.titulo, alheio.concluido), ("Segredo", False))
 
-    def test_importar_duas_vezes_nao_duplica(self):
-        for mensagem in ("5 compromissos importados", "Tudo já estava importado"):
-            resposta = self.client.post(reverse("compromisso_importar"), follow=True)
-            self.assertContains(resposta, mensagem)
+    def sincronizar(self, curso):
+        url = reverse("compromisso_sincronizar")
+        return self.client.post(url, {"curso": curso}, follow=True)
+
+    def test_tela_mostra_os_cursos(self):
+        resposta = self.client.get(reverse("compromisso_sincronizar"))
+        for texto in ("Ciências e Tecnologia", "Engenharia de Computação", "Banco de Dados"):
+            self.assertContains(resposta, texto)
+
+    def test_todos_os_cursos_tem_dados_validos_e_codigos_unicos(self):
+        for curso, dados in carregar_cursos().items():
+            total = importar_compromissos(self.ana, curso)
+            self.assertEqual(total, len(dados["compromissos"]))
+        for item in Compromisso.objects.all():
+            item.full_clean()
+
+    def test_sincronizar_duas_vezes_nao_duplica(self):
+        for mensagem in ("5 compromissos sincronizados", "Tudo já estava em dia"):
+            self.assertContains(self.sincronizar("ciencias-e-tecnologia"), mensagem)
             self.assertEqual(Compromisso.objects.filter(usuario=self.ana).count(), 5)
+
+    def test_curso_desconhecido_vira_mensagem(self):
+        self.assertContains(self.sincronizar("outro"), "Escolha um dos cursos")
+        self.assertFalse(Compromisso.objects.exists())
 
     def test_arquivo_ausente_ou_invalido_gera_importacao_error(self):
         with tempfile.TemporaryDirectory() as pasta:
             arquivo = Path(pasta) / "dados.json"
-            for conteudo in (None, "{", '[{"codigo": "X"}]', "[1]"):
+            for conteudo in (None, "{", "[]", '{"x": {}}', '{"x": {"compromissos": [1]}}'):
                 if conteudo is not None:
                     arquivo.write_text(conteudo)
                 with self.subTest(conteudo), self.assertRaises(ImportacaoError):
-                    importar_compromissos(self.ana, arquivo)
+                    importar_compromissos(self.ana, "x", arquivo)
         self.assertFalse(Compromisso.objects.exists())
 
-    def test_erro_de_importacao_vira_mensagem(self):
+    def test_erro_ao_ler_os_cursos_vira_mensagem(self):
         erro = ImportacaoError("Falha ao ler.")
-        with patch("compromissos.views.importar_compromissos", side_effect=erro):
-            resposta = self.client.post(reverse("compromisso_importar"), follow=True)
+        with patch("compromissos.views.carregar_cursos", side_effect=erro):
+            resposta = self.client.get(reverse("compromisso_sincronizar"), follow=True)
         self.assertContains(resposta, "Falha ao ler.")
 
     def test_html_digitado_e_escapado(self):
@@ -118,4 +137,4 @@ class CompromissosTests(TestCase):
     def test_post_sem_token_csrf_e_recusado(self):
         cliente = Client(enforce_csrf_checks=True)
         cliente.force_login(self.ana)
-        self.assertEqual(cliente.post(reverse("compromisso_importar")).status_code, 403)
+        self.assertEqual(cliente.post(reverse("compromisso_sincronizar")).status_code, 403)

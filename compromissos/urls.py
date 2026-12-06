@@ -8,5 +8,5 @@ urlpatterns = [
     path("editar/<int:pk>/", views.CompromissoUpdateView.as_view(), name="compromisso_update"),
     path("excluir/<int:pk>/", views.CompromissoDeleteView.as_view(), name="compromisso_delete"),
     path("concluir/<int:pk>/", views.ConcluirView.as_view(), name="compromisso_concluir"),
-    path("importar/", views.ImportarView.as_view(), name="compromisso_importar"),
+    path("sincronizar/", views.SincronizarView.as_view(), name="compromisso_sincronizar"),
 ]

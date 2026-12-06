@@ -73,6 +73,11 @@ button.perigo:hover { background: #2a0d16; box-shadow: none; }
 .selo.ok { color: #b9e06a; background: rgb(122 168 42 / .18); }
 .selo.perigo { color: #ffa3a3; background: rgb(255 92 92 / .15); }
 .concluido strong { color: var(--suave); text-decoration: line-through; }
+.cursos { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.cursos .cartao { display: flex; flex-direction: column; }
+.cursos ul { flex: 1; margin: .8rem 0 1.2rem; padding: 0; list-style: none; }
+.cursos li { padding: .5rem 0; border-top: 1px solid var(--linha); font-size: .92rem; }
+.cursos li span { display: block; color: var(--suave); font-size: .82rem; }
 .vazio { padding: 1rem; color: var(--suave); text-align: center; }
 .nota { margin: 1rem 0 0; color: var(--suave); font-size: .85rem; }
 progress { width: 12rem; height: .6rem; border: 0; border-radius: 1rem; overflow: hidden; background: #12304d; accent-color: var(--laranja); }
