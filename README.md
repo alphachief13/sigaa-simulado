@@ -4,6 +4,8 @@ Sistema web que organiza provas e tarefas e monta o plano de estudo do dia com o
 **Mochila 0/1**. Projeto da III Unidade de Programação Avançada (UFRN, 2026.2).
 Aluno: Victor Manuel Valentim Cordeiro.
 
+**Acesse:** <https://victorcordeiro.pythonanywhere.com>
+
 Os dados importados são fictícios: o sistema não acessa o SIGAA real.
 
 ![Lista de compromissos](docs/img/tela_compromissos.png)

@@ -155,6 +155,6 @@ próprio, sem depender do Django.
 
 ## 7. Link para o projeto final
 
-(link a incluir após a publicação)
+<https://victorcordeiro.pythonanywhere.com>
 
 Para testar: crie uma conta, clique em **Importar do SIGAA Simulado** e gere o **Plano de hoje**.
