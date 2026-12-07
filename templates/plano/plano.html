@@ -5,38 +5,69 @@
 <section class="cartao destaque">
   <img class="nimbo" src="{% static 'nimbo/notebook.webp' %}" alt="" width="122" height="122">
   <div>
-    <h1>Plano <em>de hoje</em></h1>
-    <form method="post" class="campos em-linha">
-      {% csrf_token %}
-      {{ form.as_div }}
-      <button>Gerar plano</button>
-    </form>
+    <h1>Oi, {{ user.username }}! O que estudar <em>hoje?</em></h1>
+    <p>Diga quanto tempo você tem. O Nimbo escolhe o que mais vale a pena estudar agora.</p>
   </div>
 </section>
 
+<div class="passos">
+  <section class="cartao{% if not disponiveis %} atual{% endif %}">
+    <h2><span class="passo">1</span> Suas provas e tarefas</h2>
+    {% if disponiveis %}
+    <p><b>{{ disponiveis }} compromisso{{ disponiveis|pluralize }}</b> {{ disponiveis|pluralize:"pronto,prontos" }} para entrar no plano.</p>
+    <a href="{% url 'compromisso_list' %}">Ver ou editar a lista</a>
+    {% else %}
+    <p>Comece por aqui: traga os dados do SIGAA ou adicione você mesmo.</p>
+    <div class="acoes">
+      <a class="botao" href="{% url 'compromisso_sincronizar' %}">Sincronizar com o SIGAA</a>
+      <a class="botao secundario" href="{% url 'compromisso_create' %}">Adicionar</a>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="cartao{% if disponiveis and not plano %} atual{% endif %}">
+    <h2><span class="passo">2</span> Quanto tempo você tem?</h2>
+    <form method="post" class="acoes atalhos">
+      {% csrf_token %}
+      {% for minutos, texto in atalhos %}<button name="minutos" value="{{ minutos }}"{% if plano.minutos_livres != minutos %} class="secundario"{% endif %}>{{ texto }}</button>{% endfor %}
+    </form>
+    <form method="post" class="campos em-linha">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <button class="secundario">Gerar plano</button>
+    </form>
+  </section>
+</div>
+
 <section class="cartao">
-  {% if plano %}
   <div class="topo">
-    <h2>{{ plano.minutos_usados }} de {{ plano.minutos_livres }} minutos</h2>
-    <progress value="{{ plano.minutos_usados }}" max="{{ plano.minutos_livres }}" aria-label="Tempo usado"></progress>
+    <h2><span class="passo">3</span> {% if plano.minutos_usados %}Estude nesta ordem{% else %}Seu plano aparece aqui{% endif %}</h2>
+    {% if plano.minutos_usados %}
+    <div class="tempo">
+      <span>{{ plano.minutos_usados }} de {{ plano.minutos_livres }} minutos</span>
+      <progress value="{{ plano.minutos_usados }}" max="{{ plano.minutos_livres }}" aria-label="Tempo usado"></progress>
+    </div>
+    {% endif %}
   </div>
+  {% if plano.minutos_usados %}
   <ol class="lista plano">
     {% for sessao in plano.sessoes.all %}
     <li{% if sessao.compromisso.concluido %} class="concluido"{% endif %}>
-      <span class="data"><b>{{ sessao.minutos }}</b>min</span>
+      <span class="ordem">{{ forloop.counter }}º</span>
       <div class="texto">
         <strong>{{ sessao.compromisso.titulo }}</strong>
         <span>{{ sessao.compromisso.disciplina }}</span>
         <span>{{ sessao.motivo }}</span>
       </div>
+      <span class="data"><b>{{ sessao.minutos }}</b>min</span>
     </li>
     {% endfor %}
   </ol>
-  <p class="nota">A Mochila 0/1 escolheu as sessões de maior prioridade que cabem no seu tempo. Mudou algum compromisso? Gere o plano de novo.</p>
+  <p class="nota">A Mochila 0/1 comparou as combinações possíveis e ficou com a de maior prioridade que cabe no seu tempo. Mudou algum compromisso? Escolha o tempo de novo.</p>
   {% else %}
   <div class="vazio">
     <img class="nimbo" src="{% static 'nimbo/dormindo.webp' %}" alt="" width="101" height="101">
-    <p>Informe seu tempo livre e gere o plano.</p>
+    <p>{% if disponiveis %}Escolha quanto tempo você tem no passo 2.{% else %}Faça os passos 1 e 2 para o Nimbo acordar.{% endif %}</p>
   </div>
   {% endif %}
 </section>

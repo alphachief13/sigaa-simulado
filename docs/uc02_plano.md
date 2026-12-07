@@ -5,7 +5,7 @@ e dentro do prazo.
 
 ## Cenário principal
 
-1. O estudante abre **Plano de hoje** e informa os minutos livres (até 480).
+1. O estudante abre **Plano de hoje**, a tela inicial, e escolhe um tempo pronto ou digita os minutos livres (até 480).
 2. O sistema calcula a prioridade de cada compromisso.
 3. Para cada um, cria três sessões de 35 minutos e uma revisão de 15.
 4. A Mochila 0/1 escolhe as sessões de maior valor que cabem no tempo.

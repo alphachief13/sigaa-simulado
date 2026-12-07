@@ -45,14 +45,14 @@ independente e um dependente. Os demais ficaram fora desta versão.
 
 ```
 +------------------------------------------------------------+
-| SIGAA Simulado            Compromissos  Plano de hoje Sair |
+| SIGAA Simulado            Plano de hoje  Compromissos Sair |
 +------------------------------------------------------------+
 | Compromissos         [Sincronizar com o SIGAA] [Adicionar] |
 |------------------------------------------------------------|
 | Entrega do projeto        08/12    Concluir Editar Excluir |
 | Programação Avançada      em 2 dias                        |
 |------------------------------------------------------------|
-| [Montar plano de hoje]                                     |
+| [Ver o que estudar hoje]                                   |
 +------------------------------------------------------------+
 ```
 
@@ -60,14 +60,14 @@ independente e um dependente. Os demais ficaram fora desta versão.
 
 ```
 +------------------------------------------------------------+
-| SIGAA Simulado            Compromissos  Plano de hoje Sair |
+| SIGAA Simulado            Plano de hoje  Compromissos Sair |
 +------------------------------------------------------------+
-| Quantos minutos você tem hoje?  [ 90 ]  [Gerar plano]      |
-|                                                            |
-| 85 de 90 minutos                                           |
+| 1. Suas provas e tarefas: 5 compromissos prontos           |
+| 2. Quanto tempo você tem? [30 min] [1 hora] [1h30] [2 h]   |
+| 3. Estude nesta ordem                     85 de 90 minutos |
 |------------------------------------------------------------|
-| Entrega do projeto                                  35 min |
-| Prazo: em 2 dias. Importância: 9/10.                       |
+| 1º Entrega do projeto                               35 min |
+|    Vence em 2 dias. Importância 9 de 10.                   |
 +------------------------------------------------------------+
 ```
 
@@ -141,7 +141,7 @@ próprio, sem depender do Django.
 - O Django protege contra CSRF, XSS e SQL injection.
 - Em produção, o acesso usa HTTPS e a chave secreta fica fora do repositório.
 
-**Validação.** São 31 testes automatizados. Um deles compara a Mochila 0/1 com a força bruta em
+**Validação.** São 32 testes automatizados. Um deles compara a Mochila 0/1 com a força bruta em
 300 casos aleatórios.
 
 **Telas do sistema**
@@ -158,4 +158,4 @@ próprio, sem depender do Django.
 
 <https://victorcordeiro.pythonanywhere.com>
 
-Para testar: entre no sistema, clique em **Sincronizar com o SIGAA**, escolha um curso e gere o **Plano de hoje**.
+Para testar: entre no sistema, clique em **Sincronizar com o SIGAA**, escolha um curso e clique em quanto tempo você tem.

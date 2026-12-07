@@ -9,18 +9,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Poppins:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="{% static 'estilo.css' %}?v=3">
+  <link rel="stylesheet" href="{% static 'estilo.css' %}?v=4">
 </head>
 <body>
   <header>
-    <a class="marca" href="{% url 'compromisso_list' %}">
+    <a class="marca" href="{% url 'plano' %}">
       <img src="{% static 'nimbo/logo.webp' %}" alt="" width="38" height="38">
       <span>Nimbo<i>:</i> <small>SIGAA Simulado</small></span>
     </a>
     {% if user.is_authenticated %}
     <nav>
-      <a href="{% url 'compromisso_list' %}"{% if 'compromissos' in request.path %} aria-current="page"{% endif %}>Compromissos</a>
       <a href="{% url 'plano' %}"{% if 'plano' in request.path %} aria-current="page"{% endif %}>Plano de hoje</a>
+      <a href="{% url 'compromisso_list' %}"{% if 'compromissos' in request.path %} aria-current="page"{% endif %}>Compromissos</a>
       <form method="post" action="{% url 'sair' %}">{% csrf_token %}<button class="sair">Sair</button></form>
     </nav>
     {% endif %}

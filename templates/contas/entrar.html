@@ -4,8 +4,8 @@
 {% block conteudo %}
 <section class="cartao estreito">
   <img class="nimbo centro" src="{% static 'nimbo/acenando.webp' %}" alt="" width="122" height="122">
-  <h1>Oi! <em>Bora estudar?</em></h1>
-  <p>Organize seus prazos e saiba o que estudar hoje.</p>
+  <h1>O que estudar <em>hoje?</em></h1>
+  <p>Diga quanto tempo você tem e o Nimbo monta seu plano, a partir das suas provas e tarefas.</p>
   <form method="post" class="campos">
     {% csrf_token %}
     {{ form.as_div }}

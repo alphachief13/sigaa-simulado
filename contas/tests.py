@@ -15,7 +15,7 @@ class ContasTests(TestCase):
     def test_cadastro_cria_conta_com_hash_e_entra(self):
         dados = {"username": "bia", "password1": "senha-Forte-123", "password2": "senha-Forte-123"}
         resposta = self.client.post(reverse("cadastro"), dados)
-        self.assertRedirects(resposta, reverse("compromisso_list"))
+        self.assertRedirects(resposta, reverse("plano"))
         self.assertNotIn("senha-Forte-123", User.objects.get(username="bia").password)
 
     def test_cadastro_recusa_senha_fraca(self):
@@ -24,7 +24,7 @@ class ContasTests(TestCase):
         self.assertFalse(User.objects.filter(username="bia").exists())
 
     def test_login_correto(self):
-        self.assertRedirects(self.entrar("senha-Forte-123"), reverse("compromisso_list"))
+        self.assertRedirects(self.entrar("senha-Forte-123"), reverse("plano"))
 
     def test_bloqueia_depois_de_cinco_senhas_erradas(self):
         for _ in range(5):

@@ -25,14 +25,12 @@ class CompromissoListView(DoUsuarioMixin, ListView):
     context_object_name = "compromissos"
 
     def get_context_data(self, **kwargs):
-        """Acrescenta os números e o próximo prazo mostrados no topo da tela."""
+        """Acrescenta os números mostrados no topo da tela."""
         contexto = super().get_context_data(**kwargs)
         pendentes = [item for item in contexto["compromissos"] if not item.concluido]
-        futuros = [item for item in pendentes if item.dias_restantes >= 0]
         contexto["total_pendentes"] = len(pendentes)
-        contexto["total_semana"] = sum(item.dias_restantes <= 7 for item in futuros)
+        contexto["total_semana"] = sum(0 <= item.dias_restantes <= 7 for item in pendentes)
         contexto["total_concluidos"] = len(contexto["compromissos"]) - len(pendentes)
-        contexto["proximo"] = futuros[0] if futuros else None
         return contexto
 
 
@@ -83,4 +81,5 @@ class SincronizarView(View):
         else:
             texto = f"{total} compromissos sincronizados." if total else "Tudo já estava em dia."
             messages.success(request, texto)
+            return redirect("plano")
         return redirect("compromisso_list")

@@ -8,7 +8,7 @@ Aluno: Victor Manuel Valentim Cordeiro.
 
 A sincronização é uma simulação, com dados fictícios: o sistema não acessa o SIGAA real.
 
-![Lista de compromissos](docs/img/tela_compromissos.png)
+![Plano de hoje](docs/img/tela_plano.png)
 
 ## Como rodar
 
@@ -30,7 +30,7 @@ Abra <http://127.0.0.1:8000>.
 
 1. Crie uma conta.
 2. Clique em **Sincronizar com o SIGAA** e escolha um curso, ou clique em **Adicionar**.
-3. Abra **Plano de hoje**, informe seus minutos livres e clique em **Gerar plano**.
+3. Em **Plano de hoje**, clique em quanto tempo você tem e estude na ordem mostrada.
 
 ## Organização
 

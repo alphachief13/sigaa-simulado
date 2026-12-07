@@ -15,7 +15,7 @@ class CadastroView(FormView):
 
     template_name = "contas/cadastro.html"
     form_class = CadastroForm
-    success_url = reverse_lazy("compromisso_list")
+    success_url = reverse_lazy("plano")
 
     def form_valid(self, form):
         login(self.request, form.save())

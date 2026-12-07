@@ -61,7 +61,7 @@ button.perigo:hover { background: #2a0d16; box-shadow: none; }
 .lista { margin: 0; padding: 0; list-style: none; }
 .lista li { display: grid; grid-template-columns: 3.4rem 1fr 6rem 12.2rem; gap: .3rem 1rem; align-items: center;
   padding: .8rem 0; border-top: 1px solid var(--linha); }
-.lista.plano li { grid-template-columns: 3.4rem 1fr; }
+.lista.plano li { grid-template-columns: 2.4rem 1fr 3.6rem; }
 .lista .acoes { font-size: .88rem; }
 .texto { min-width: 0; overflow-wrap: anywhere; }
 .texto strong { color: var(--creme); font-weight: 600; }
@@ -78,6 +78,15 @@ button.perigo:hover { background: #2a0d16; box-shadow: none; }
 .cursos ul { flex: 1; margin: .8rem 0 1.2rem; padding: 0; list-style: none; }
 .cursos li { padding: .5rem 0; border-top: 1px solid var(--linha); font-size: .92rem; }
 .cursos li span { display: block; color: var(--suave); font-size: .82rem; }
+.passos { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1rem; }
+.passos .cartao > * + * { margin-top: .9rem; }
+.passos p { margin-bottom: 0; }
+.passo { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; margin-right: .3rem; border-radius: 50%;
+  color: var(--noite); background: var(--laranja); font-size: 1rem; }
+.atual { border-color: var(--laranja); box-shadow: 0 0 18px rgb(245 138 31 / .25); }
+.atalhos { gap: .5rem; }
+.ordem { color: var(--laranja); font: 600 1.5rem var(--titulo); }
+.tempo { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; color: var(--suave); font-size: .9rem; }
 .vazio { padding: 1rem; color: var(--suave); text-align: center; }
 .nota { margin: 1rem 0 0; color: var(--suave); font-size: .85rem; }
 progress { width: 12rem; height: .6rem; border: 0; border-radius: 1rem; overflow: hidden; background: #12304d; accent-color: var(--laranja); }
@@ -90,7 +99,7 @@ progress::-moz-progress-bar { background: var(--laranja); }
 .campos input:not([type=hidden]), .campos select { width: 100%; padding: .6rem .7rem; border: 1px solid var(--linha-forte);
   border-radius: .6rem; color: var(--creme); background: var(--campo); font: inherit; }
 .campos button { justify-self: start; }
-.em-linha { grid-template-columns: minmax(0, 18rem) auto; align-items: end; margin-top: .6rem; }
+.em-linha { grid-template-columns: minmax(0, 13rem) auto; justify-content: start; align-items: end; gap: .7rem; }
 .helptext { margin-bottom: .35rem; color: var(--suave); font-size: .83rem; }
 .errorlist { margin: .25rem 0; padding: 0; color: #ffa3a3; list-style: none; }
 .aviso { padding: .7rem 1rem; border: 1px solid #2fb79a; border-radius: .75rem; color: #c8f7ee; background: #07251f; }
@@ -102,7 +111,7 @@ progress::-moz-progress-bar { background: var(--laranja); }
   h1 { font-size: 1.35rem; }
   .numeros { gap: .6rem; }
   .numeros div { padding: .7rem; }
-  .em-linha { grid-template-columns: 1fr; }
+  .passos { grid-template-columns: 1fr; }
   .lista li { grid-template-columns: 3.4rem 1fr; }
   .lista .selo, .lista .acoes { grid-column: 2; }
 }

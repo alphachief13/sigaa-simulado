@@ -113,6 +113,14 @@ class PlanoTests(TestCase):
             resposta = self.client.post(url, {"minutos": invalido})
             self.assertTrue(resposta.context["form"].errors)
 
+    def test_tela_inicial_orienta_quem_ainda_nao_tem_compromissos(self):
+        self.assertRedirects(self.client.get("/"), reverse("plano"))
+        self.assertContains(self.client.get(reverse("plano")), "Comece por aqui")
+        importar_compromissos(self.ana, "ciencias-e-tecnologia")
+        resposta = self.client.get(reverse("plano"))
+        self.assertNotContains(resposta, "Comece por aqui")
+        self.assertEqual(resposta.context["disponiveis"], 5)
+
     def test_plano_de_outra_pessoa_nao_aparece(self):
         bia = User.objects.create_user("bia")
         importar_compromissos(bia, "ciencias-e-tecnologia")

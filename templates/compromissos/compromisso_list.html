@@ -5,13 +5,9 @@
 <section class="cartao destaque">
   <img class="nimbo" src="{% static 'nimbo/lista.webp' %}" alt="" width="122" height="122">
   <div>
-    <h1>Oi, {{ user.username }}! <em>Bora estudar?</em></h1>
-    {% if proximo %}
-    <p>Seu próximo prazo é <b>{{ proximo.titulo }}</b> ({{ proximo.disciplina }}), {{ proximo.situacao }}.</p>
-    <a class="botao" href="{% url 'plano' %}">Montar plano de hoje</a>
-    {% else %}
-    <p>Você não tem prazos pela frente. Adicione um compromisso ou sincronize com o SIGAA.</p>
-    {% endif %}
+    <h1>Suas provas <em>e tarefas</em></h1>
+    <p>É desta lista que sai o seu plano de estudo.</p>
+    <a class="botao" href="{% url 'plano' %}">Ver o que estudar hoje</a>
   </div>
 </section>
 

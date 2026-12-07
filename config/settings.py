@@ -67,7 +67,7 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": f"{_VALIDADORES}.NumericPasswordValidator"},
 ]
 LOGIN_URL = "entrar"
-LOGIN_REDIRECT_URL = "compromisso_list"
+LOGIN_REDIRECT_URL = "plano"
 LOGOUT_REDIRECT_URL = "entrar"
 
 LANGUAGE_CODE = "pt-br"

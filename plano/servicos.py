@@ -20,6 +20,13 @@ FATOR_CURTA = 0.3  # a revisão curta vale 30% da prioridade
 MAX_COMPROMISSOS = 50  # limita o custo do cálculo
 
 
+def compromissos_disponiveis(usuario):
+    """Compromissos que podem entrar no plano: pendentes e dentro do prazo."""
+    return Compromisso.objects.filter(
+        usuario=usuario, concluido=False, prazo__gte=timezone.localdate()
+    )
+
+
 def calcular_prioridade(dias: int, peso: int) -> int:
     """Quanto mais perto o prazo e maior a importância, maior a prioridade."""
     return round(1000 * (6 / (1 + dias) + 1.5 * peso / 10))
@@ -41,7 +48,7 @@ def descrever_motivo(item: Item) -> str:
     """Explica ao estudante por que a sessão entrou no plano."""
     compromisso = item.dado
     inicio = "Revisão curta. " if item.peso * BLOCO == SESSAO_CURTA else ""
-    return f"{inicio}Prazo: {compromisso.situacao}. Importância: {compromisso.peso}/10."
+    return f"{inicio}Vence {compromisso.situacao}. Importância {compromisso.peso} de 10."
 
 
 def ordenar_por_valor(itens: list[Item]) -> list[Item]:
@@ -68,16 +75,14 @@ def gerar_plano(usuario, minutos: int) -> Plano:
     if minutos < SESSAO_CURTA:
         raise TempoInsuficienteError(f"Reserve pelo menos {SESSAO_CURTA} minutos para estudar.")
 
-    hoje = timezone.localdate()
-    pendentes = Compromisso.objects.filter(usuario=usuario, concluido=False, prazo__gte=hoje)
-    compromissos = list(pendentes[:MAX_COMPROMISSOS])
+    compromissos = list(compromissos_disponiveis(usuario)[:MAX_COMPROMISSOS])
     if not compromissos:
         raise SemCompromissosError("Adicione ou sincronize um compromisso antes de gerar o plano.")
 
     escolhidas = mochila_01(criar_candidatas(compromissos), minutos // BLOCO)
 
     plano, _ = Plano.objects.update_or_create(
-        usuario=usuario, data=hoje, defaults={"minutos_livres": minutos}
+        usuario=usuario, data=timezone.localdate(), defaults={"minutos_livres": minutos}
     )
     plano.sessoes.all().delete()
     Sessao.objects.bulk_create(
