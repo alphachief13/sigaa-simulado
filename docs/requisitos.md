@@ -3,9 +3,10 @@
 **Necessidade.** Provas e tarefas de várias disciplinas competem pelo mesmo tempo. O estudante
 precisa reunir os prazos e decidir, todo dia, o que estudar primeiro.
 
-**Funções do sistema.** O SIGAA Simulado guarda os compromissos de cada estudante em um banco de
-dados e gera o plano de estudo do dia. O plano usa o algoritmo da Mochila 0/1, implementado na
-II Unidade, para escolher as sessões mais importantes que cabem no tempo livre.
+**Função principal.** O SIGAA Simulado responde à pergunta "O que estudar hoje?". O estudante
+informa quanto tempo tem, e o algoritmo da Mochila 0/1, implementado na II Unidade, escolhe as
+sessões mais importantes que cabem nesse tempo. O plano parte das provas e tarefas que cada
+estudante mantém no banco de dados.
 
 **Objetivo atendido.** Para o estudante, o sistema reduz prazos esquecidos e melhora o uso do
 tempo. Para uma instituição de ensino, apoia a organização dos alunos sem expor dados
@@ -20,8 +21,8 @@ independente e um dependente. Os demais ficaram fora desta versão.
 
 | É | Não é |
 | --- | --- |
-| Um organizador de provas e tarefas | Um cliente do SIGAA real |
 | Um planejador de estudo para o dia | Um sistema de gestão acadêmica |
+| Um organizador de provas e tarefas | Um cliente do SIGAA real |
 
 | Faz | Não faz |
 | --- | --- |
@@ -133,6 +134,9 @@ próprio, sem depender do Django.
 | `ImportacaoError` | Arquivo ausente ou inválido, ou curso inexistente | A view mostra a mensagem; nada é gravado |
 | `ValidationError` | Dado inválido no formulário ou excesso de tentativas de login | O formulário mostra a mensagem |
 
+**Validação.** São 32 testes automatizados. Um deles compara a Mochila 0/1 com a força bruta em
+300 casos aleatórios.
+
 **Segurança**
 
 - As senhas são gravadas com hash, e senhas fracas são recusadas.
@@ -141,14 +145,15 @@ próprio, sem depender do Django.
 - O Django protege contra CSRF, XSS e SQL injection.
 - Em produção, o acesso usa HTTPS e a chave secreta fica fora do repositório.
 
-**Validação.** São 32 testes automatizados. Um deles compara a Mochila 0/1 com a força bruta em
-300 casos aleatórios.
-
 **Telas do sistema**
 
-![Compromissos](img/tela_compromissos.png)
+Plano de hoje, a tela inicial, em três passos:
 
 ![Plano de hoje](img/tela_plano.png)
+
+Compromissos, a lista que alimenta o plano:
+
+![Compromissos](img/tela_compromissos.png)
 
 ## 6. Link para o código
 
